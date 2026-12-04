@@ -22,12 +22,18 @@ const WEIGHTS = [5, 4, 3, 2, 1]; // criteria 1..5
 //  5. Few words well: no filler, no padding, nothing that fits any forecast.
 const CANDIDATES: (Candidate & { scores: number[] })[] = [
   {
-    id: "B-54500",
-    text: "Bitcoin closes Dec 6 at $54,500. Dec 3 crashed $59,640 to $50,855, down 10.3% on 127k BTC, 6x normal volume; Dec 4 held $51,763-$53,638 above that low - capitulation, not freefall. Two days of basing lifts it past the Dec 4 high to $54,500. Wrong if it closes below $50,855.",
-    // 1: definite $54,500 + Dec 6 named, reason given. 2: crash size, volume multiple,
-    //    exact range + low. 3: washout -> base above low -> break of Dec 4 high -> $54,500.
-    // 4: explicit invalidation ($50,855) with room stated by the range. 5: dense, no filler.
-    scores: [5, 5, 5, 4, 4],
+    id: "B2-54500",
+    text: "Bitcoin closes Dec 6 at $54,500. Dec 3 fell $59,640 to $50,855, 14.7% intraday, 10.3% close-to-close, on 127k BTC, 6x volume; Dec 4 so far $51,763-$53,638 above that low. Basing lifts it past 38.2% retracement $54,211 to $54,500. Wrong below $50,855, $3,645 (7.2%) under $54,500.",
+    // v2 revision (mock judge SKIP 17/25 on v1): fixes the misattributed "down 10.3%"
+    // (10.3% is the Dec 2->Dec 3 close-to-close drop $58,935->$52,853; the $59,640->$50,855
+    // intraday range is -14.7%); anchors $54,500 to the 38.2% retracement $54,211 of the
+    // crash range (50,855 + 0.382*8,785 = 54,210.87); "Dec 4 so far" replaces premature
+    // "held" (day was ~3.5h old at data time); states the room: $54,500-$50,855 = $3,645
+    // = 7.2% above the invalidation level. 1: definite $54,500 + Dec 6 named, reason
+    // given. 2: corrected crash attribution, volume multiple, exact range + low. 3:
+    // washout -> base above low -> break past 38.2% retracement -> $54,500. 4: explicit
+    // invalidation ($50,855) WITH room stated ($3,645, 7.2%). 5: dense, no filler.
+    scores: [5, 5, 5, 5, 4],
   },
   {
     id: "C-55000",

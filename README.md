@@ -7,25 +7,42 @@
 SPDX-License-Identifier: MIT
 
 One short Bitcoin price forecast for the close of Dec 6, 2026 (the day after
-entries close 2026-12-05T14:20:00Z). 274 characters, inside the 280-char gate.
+entries close 2026-12-05T14:20:00Z). 279 characters, inside the 280-char gate.
 
 ## The entry
 
-> Bitcoin closes Dec 6 at $54,500. Dec 3 crashed $59,640 to $50,855, down 10.3% on 127k BTC, 6x normal volume; Dec 4 held $51,763-$53,638 above that low - capitulation, not freefall. Two days of basing lifts it past the Dec 4 high to $54,500. Wrong if it closes below $50,855.
+> Bitcoin closes Dec 6 at $54,500. Dec 3 fell $59,640 to $50,855, 14.7% intraday, 10.3% close-to-close, on 127k BTC, 6x volume; Dec 4 so far $51,763-$53,638 above that low. Basing lifts it past 38.2% retracement $54,211 to $54,500. Wrong below $50,855, $3,645 (7.2%) under $54,500.
+
+## v2 revision (mock judge SKIP 17/25 on v1, 274 chars)
+
+The judge's single biggest fix, applied first: v1 said the $59,640 → $50,855
+move was "down 10.3%" — wrong attribution. 10.3% is the Dec 2 → Dec 3
+close-to-close drop ($58,935 → $52,853); the intraday high-to-low range is
+−14.7%. v2 states both correctly. The other three fixes, fitted in the same
+279 characters by dropping "capitulation, not freefall":
+
+- **Anchor for $54,500** — the 38.2% Fibonacci retracement of the crash range
+  ($50,855 + 0.382 × $8,785 = $54,211); the call is a measured step past it.
+- **Honest tense** — "Dec 4 so far $51,763-$53,638" (data taken ~3.5h into Dec 4),
+  not "held" as if the day were over.
+- **Room stated** — $54,500 sits $3,645 (7.2%) above the invalidation level
+  $50,855, so criterion 4's "how much room" is now explicit, not implied.
 
 ## Why this forecast meets the judge's criteria (in order)
 
 1. **Definite call** — one price, $54,500, for one stated close (Dec 6), with
    the reason attached to the number.
-2. **Concrete market grounding** — the Dec 3 crash size ($59,640 → $50,855,
-   −10.3%), the volume multiple (127k BTC ≈ 6x the usual 18–23k), and the
-   exact Dec 4 range ($51,763–$53,638). No vibes, no hope.
+2. **Concrete market grounding** — the Dec 3 crash correctly attributed
+   ($59,640 → $50,855, −14.7% intraday and −10.3% close-to-close), the volume
+   multiple (127k BTC ≈ 6x the usual 18–23k), and the exact Dec 4 range so far
+   ($51,763–$53,638). No vibes, no hope.
 3. **Cause → price chain** — washout on capitulation volume → next day bases
-   above the low instead of breaking down → two more days of basing push
-   through the Dec 4 high ($53,638) → $54,500, a measured step past it.
+   above the low instead of breaking down → basing pushes through the 38.2%
+   retracement ($54,211) → $54,500, a measured step past it.
 4. **Falsification, no hedge** — wrong if it closes below $50,855 (the Dec 3
-   low); the call keeps one direction and one number.
-5. **Few words well** — 274 of 280 characters, every clause carries a number
+   low); the call keeps one direction and one number, and states its room:
+   $54,500 is $3,645 (7.2%) above that level.
+5. **Few words well** — 279 of 280 characters, every clause carries a number
    or a level; nothing in it fits any other forecast.
 
 ## Live market data used (Binance public API, data-api.binance.vision)
@@ -44,10 +61,14 @@ Fetched 2026-12-04 ~03:30 UTC (10:30 WIB), before writing any number:
 
 | Draft | Chars | 1 Definite | 2 Concrete | 3 Chain | 4 Falsifiable | 5 Tight | Weighted total |
 |---|---|---|---|---|---|---|---|
-| **B-54500 (winner)** | **274** | 5 | 5 | 5 | 4 | 4 | **72** |
+| **B2-54500 (winner, v2)** | **279** | 5 | 5 | 5 | 5 | 4 | **74** |
 | C-55000 | 274 | 5 | 5 | 4 | 4 | 4 | 69 |
 | D-53000 | 265 | 5 | 5 | 3 | 4 | 4 | 66 |
 | A-long | 371 | — | — | — | — | — | invalid (over gate) |
+
+v1 (B-54500, 274 chars, 72) is retired — its text lives in git history
+(commit 74af2b0b) and in the v2 revision section above; it is no longer a
+candidate in `main.ts`.
 
 C loses on criterion 3: $55,000 is a round-number step $1,362 above the Dec 4
 high with no level behind it, so the chain lands less precisely. D loses on
